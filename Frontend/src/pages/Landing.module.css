@@ -1,0 +1,349 @@
+.landingWrapper {
+    position: relative;
+    width: 100%;
+    min-height: 85vh;
+    overflow: visible;
+    padding-top: 60px;
+    padding-bottom: 80px;
+}
+
+/* Background Gradients */
+.bgBlobTopRight {
+    position: absolute;
+    top: -150px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(17, 140, 79, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.bgBlobBottomLeft {
+    position: absolute;
+    bottom: -150px;
+    left: -150px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(45, 156, 219, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+    z-index: -1;
+    border-radius: 50%;
+}
+
+.landingContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 4%;
+    gap: 40px;
+}
+
+.heroSection {
+    flex: 1;
+    max-width: 620px;
+    text-align: left;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e6f4ea;
+    color: var(--primary-green);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 10px rgba(17, 140, 79, 0.1);
+}
+
+.badgeIcon {
+    /* Color handled by SVG stroke, inheriting from parent */
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: #111827;
+    letter-spacing: -1.5px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, var(--primary-green), #23b56a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.ctaWrapper {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    background: #111827;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(17, 24, 39, 0.3);
+    background: #000;
+}
+
+.btnSecondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    background: white;
+    color: #111827;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border: 2px solid #e5e7eb;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btnSecondary:hover {
+    border-color: #111827;
+    transform: translateY(-3px);
+}
+
+/* Orbital Graphic */
+.graphicSection {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 550px;
+    min-width: 450px;
+}
+
+.orbitalCircleBase {
+    position: relative;
+    width: 480px;
+    height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbitalDashedRing {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed rgba(17, 140, 79, 0.25);
+    border-radius: 50%;
+    right: -25%;
+    z-index: 1;
+}
+
+.innerGradientCircle {
+    position: relative;
+    width: 70%;
+    height: 70%;
+    background: linear-gradient(135deg, #e6f4ea 0%, #c1ecd0 100%);
+    border-radius: 50%;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: -25%;
+}
+
+.heroGlowIcon {
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 20px 50px rgba(5, 150, 105, 0.2);
+    z-index: 3;
+}
+
+.orbitNode {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    color: var(--primary-green);
+    z-index: 4;
+}
+
+.floatingCard {
+    position: absolute;
+    bottom: -10%;
+    left: -20%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 24px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    z-index: 5;
+    animation: float 4s ease-in-out infinite;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.iconBox {
+    background: #fdf6b2;
+    color: #d97706;
+    padding: 10px;
+    border-radius: 14px;
+    display: flex;
+}
+
+.floatingCard strong {
+    display: block;
+    font-size: 1.3rem;
+    color: #111827;
+}
+
+.floatingCard span {
+    font-size: 0.85rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Feature Section */
+.featuresSection {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 80px;
+    padding: 0 24px;
+}
+
+.featureCard {
+    background: white;
+    padding: 24px 32px;
+    border-radius: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 450px;
+    border: 1px solid var(--border-color);
+}
+
+.iconWrapper {
+    width: 60px;
+    height: 60px;
+    background: #e6f4ea;
+    color: var(--primary-green);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.iconWrapperDanger {
+    width: 60px;
+    height: 60px;
+    background: #fee2e2;
+    color: var(--danger-red);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.featureCard h3 {
+    font-size: 1.2rem;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.featureCard p {
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+@media (max-width: 1024px) {
+    .landingContainer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .heroSection {
+        margin-right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .graphicSection {
+        margin-top: 60px;
+        justify-content: center;
+    }
+
+    .orbitalDashedRing {
+        right: 0;
+    }
+
+    .innerGradientCircle {
+        right: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 3rem;
+    }
+
+    .featuresSection {
+        flex-direction: column;
+        align-items: center;
+    }
+}

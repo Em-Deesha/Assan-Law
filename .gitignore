@@ -1,0 +1,5 @@
+node_modules/
+.env
+Backend/uploads/
+Frontend/dist/
+.DS_Store

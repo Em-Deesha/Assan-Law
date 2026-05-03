@@ -1,0 +1,110 @@
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background: #064e3b;
+    /* Deep Forest Green */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 24px;
+    z-index: 100;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 50px;
+    padding-left: 8px;
+}
+
+.logoIcon {
+    color: #4ade80;
+}
+
+.brandName {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: white;
+}
+
+.brandTag {
+    font-size: 0.85rem;
+    color: #a7f3d0;
+    font-weight: 600;
+}
+
+.navLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    color: #d1fae5;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+}
+
+.link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(4px);
+}
+
+.link.active {
+    background: #059669;
+    /* Slightly brighter green for active state */
+    color: white;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+}
+
+.mobileNav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .mobileNav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #064e3b;
+        padding: 12px 20px;
+        justify-content: space-around;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .mobileLink {
+        color: #d1fae5;
+        padding: 12px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .mobileLink.active {
+        background: #059669;
+        color: white;
+    }
+}

@@ -1,0 +1,418 @@
+.noticeContainer {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.iconGavel {
+    color: #b45309;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.splitLayout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.formCard {
+    flex: 1;
+    background: transparent;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.inputGroup {
+    margin-bottom: 24px;
+}
+
+.inputGroup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.inputGroup textarea,
+.inputGroup input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.iconInput {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-light);
+}
+
+.iconInput input {
+    padding-left: 42px;
+}
+
+.languageToggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.languageToggle button {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+
+.langActive {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.langInactive {
+    background: var(--white);
+    color: var(--text-light);
+}
+
+.submitBtn {
+    width: 100%;
+    height: 52px;
+    font-size: 1.1rem;
+}
+
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid var(--white);
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+}
+
+.resultArea {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.noticeBox {
+    background: transparent;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.noticeHeader {
+    background: #fdfdfd;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.noticeHeader h3 {
+    margin: 0;
+    color: var(--primary-green);
+    font-size: 1.3rem;
+}
+
+.noticeContent {
+    padding: 24px;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-height: 400px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.courtMeta {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.courtMeta h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b45309;
+    margin-bottom: 8px;
+}
+
+.address,
+.courtMeta p {
+    color: #92400e;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .splitLayout {
+        flex-direction: column;
+    }
+}
+
+.badgeLabel {
+    background: #d1fae5;
+    color: var(--primary-green);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid #10b981;
+}
+
+.gridForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.uploadGroup {
+    margin-bottom: 24px;
+}
+
+.uploadGroup label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.uploadBox {
+    position: relative;
+}
+
+.uploadBox input[type="file"] {
+    display: none;
+}
+
+.uploadBox label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 18px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.uploadBox label:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.extractingLabel {
+    background: #e0f2fe !important;
+    border-color: #38bdf8 !important;
+    color: #0284c7 !important;
+}
+
+.spinnerSmall {
+    border: 2px solid rgba(2, 132, 199, 0.2);
+    border-top: 2px solid #0284c7;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.courtMetaCard {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 24px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.ciHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.ciHeader h3 {
+    margin: 0;
+    color: #166534;
+    font-size: 1.4rem;
+}
+
+.spLabel {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #15803d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.spAddress {
+    font-size: 1.1rem;
+    color: #166534;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.ciDivider {
+    height: 1px;
+    background: #bbf7d0;
+    margin: 20px 0;
+}
+
+.procedureList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.procedureList li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    color: #166534;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.procedureList li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.a4Notice {
+    background: #fdfdfd;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.docLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.exportActions {
+    display: flex;
+    gap: 8px;
+}
+
+.waBtn {
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.waBtn:hover {
+    background: #128C7E;
+}
+
+.a4Page {
+    background: white;
+    padding: 40px 50px;
+    min-height: 600px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+}
+
+.letterhead {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1rem;
+    color: #334155;
+    line-height: 1.6;
+}
+
+.editableNoticeArea {
+    width: 100%;
+    flex: 1;
+    min-height: 600px;
+    border: none !important;
+    resize: vertical;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.05rem;
+    color: #334155;
+    line-height: 1.6;
+    background: transparent !important;
+    padding: 0;
+    box-shadow: none !important;
+}
+
+.editableNoticeArea:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
