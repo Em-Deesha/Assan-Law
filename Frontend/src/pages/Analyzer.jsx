@@ -61,7 +61,7 @@ const Analyzer = () => {
 
         try {
             // Backend should be running on port 5000
-            const response = await axios.post('http://localhost:5000/api/analyze', formData, {
+            const response = await axios.post('https://asaan-law-ai-917507812626.europe-west1.run.app/api/analyze', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }

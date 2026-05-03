@@ -6,7 +6,12 @@ import jsPDF from 'jspdf';
 import styles from './Results.module.css';
 
 const renderBoldText = (text) => {
-    if (!text || typeof text !== 'string') return text;
+    if (!text) return '';
+    if (typeof text !== 'string') {
+        // If Gemini hallucinated an object or array, cleanly stringify it to prevent React child Object crash!
+        if (Array.isArray(text)) text = text.join('. ');
+        else text = JSON.stringify(text);
+    }
     return text.split(/(\*\*.*?\*\*)/).map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) {
             return <strong key={i}>{part.slice(2, -2)}</strong>;
@@ -166,11 +171,18 @@ ${results.whatYouShouldDo}
                         <div className={styles.cardContent}>
                             {results.whatYouShouldDo ? (
                                 <ul className={styles.actionList}>
-                                    {results.whatYouShouldDo.split('. ').filter(p => p.trim().length > 0).map((point, idx) => (
-                                        <li key={idx}>{renderBoldText(point.trim().endsWith('.') ? point.trim() : point.trim() + '.')}</li>
-                                    ))}
+                                    {(Array.isArray(results.whatYouShouldDo)
+                                        ? results.whatYouShouldDo
+                                        : typeof results.whatYouShouldDo === 'string' ? results.whatYouShouldDo.split('. ').filter(p => p.trim().length > 0) : [JSON.stringify(results.whatYouShouldDo)]
+                                    ).map((point, idx) => {
+                                        const pStr = typeof point === 'string' ? point.trim() : JSON.stringify(point);
+                                        const formattedLine = pStr.endsWith('.') ? pStr : pStr + '.';
+                                        return <li key={idx}>{renderBoldText(formattedLine)}</li>;
+                                    })}
                                 </ul>
-                            ) : null}
+                            ) : (
+                                <p>No specific actions recommended.</p>
+                            )}
                         </div>
                     </motion.div>
                 </div>

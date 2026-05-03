@@ -110,7 +110,7 @@ const Chat = () => {
         setLoading(true);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/chat', {
+            const response = await axios.post('https://asaan-law-ai-917507812626.europe-west1.run.app/api/chat', {
                 message: userMessage,
                 language: language
             });

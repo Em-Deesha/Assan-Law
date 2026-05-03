@@ -23,7 +23,7 @@ const NoticeGenerator = () => {
         const formData = new FormData();
         formData.append('receipt', file);
         try {
-            const res = await axios.post('http://localhost:5000/api/extract-receipt', formData);
+            const res = await axios.post('https://asaan-law-ai-917507812626.europe-west1.run.app/api/extract-receipt', formData);
             if (res.data.shopName) setShopName(res.data.shopName);
             if (res.data.date) setPurchaseDate(res.data.date);
         } catch (err) {
@@ -45,7 +45,7 @@ const NoticeGenerator = () => {
         setResult(null);
 
         try {
-            const response = await axios.post('http://localhost:5000/api/consumer-notice', {
+            const response = await axios.post('https://asaan-law-ai-917507812626.europe-west1.run.app/api/consumer-notice', {
                 complaint: complaint.trim(),
                 city: city.trim(),
                 language: language,
